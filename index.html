@@ -1070,13 +1070,35 @@
             }
         }
 
+        @media (max-width: 768px) {
+            .top-bar {
+                height: 1.9rem;
+                padding: 0 0.75rem;
+                font-size: 0.71rem;
+            }
+
+            .top-bar-inner {
+                justify-content: center;
+                flex-wrap: nowrap;
+            }
+
+            .top-bar-brand {
+                white-space: nowrap;
+            }
+
+            .top-bar-hide-mobile,
+            .top-bar-contact {
+                display: none;
+            }
+        }
+
         @media (max-width: 600px) {
             nav {
-                top: var(--top-bar-height, 3rem);
+                top: var(--top-bar-height, 1.9rem);
             }
 
             .hero {
-                padding-top: calc(var(--header-total-height, 12.5rem) + 1.75rem);
+                padding-top: calc(var(--header-total-height, 9.5rem) + 1.5rem);
             }
 
             .logo {
@@ -1137,7 +1159,7 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                     <path fill="currentColor" d="M12 2l1.4 4.7L18 5.2l-2.5 3.9L20 11l-4.8.8L16.4 17 12 14.3 7.6 17l1.2-5.2L4 11l4.5-1.9L6 5.2l4.6 1.5L12 2z"/>
                 </svg>
-                <span>100% Gluten-Free &bull; Proudly Canadian Owned &amp; Operated</span>
+                <span><span class="top-bar-hide-mobile">100% Gluten-Free &bull; </span>Proudly Canadian Owned &amp; Operated</span>
             </div>
             <div class="top-bar-contact">
                 <span>237–239 King St W, Prescott, ON</span>
