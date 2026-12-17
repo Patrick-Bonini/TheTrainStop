@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Orders | The Train Stop | Prescott, ON</title>
+    <!-- Google Fonts: Heritage Display, Script Accent (stationrestaurant.ca style), & Clean Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Inter:wght@300;400;500;600&family=Montserrat:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- DESIGN SYSTEM & VARIABLES --- */
+        :root {
+            --bg-light: #FAF7F2;        /* Warm cream canvas */
+            --bg-white: #FFFFFF;        /* Crisp white section contrast */
+            --maroon: #8E1F2A;          /* Primary brand crimson/maroon */
+            --maroon-dark: #67151D;
+            --gold: #C59D5F;            /* Heritage brass/gold accent */
+            --gold-light: #E2C38F;
+            --charcoal: #141414;        /* Deep station iron */
+            --charcoal-soft: #222222;
+            --text-dark: #2C2C2C;
+            --text-muted: #55504A;
+            --text-light: #FDFBF7;
+            --border-color: #E4DDD2;
+
+            --font-script: 'Alex Brush', cursive;
+            --font-display: 'Montserrat', sans-serif;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        /* --- GLOBAL RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(var(--header-total-height, 6.5rem) + 1rem);
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        p {
+            margin-bottom: 1.25rem;
+            font-size: 1.04rem;
+            color: var(--text-muted);
+        }
+
+        /* --- SIGNATURE HERITAGE HEADINGS --- */
+        .section-heading {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .headline-script {
+            display: block;
+            font-family: var(--font-script);
+            font-size: clamp(2.5rem, 4.5vw, 3.6rem);
+            font-weight: 400;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: -0.35rem;
+            letter-spacing: 0.01em;
+        }
+
+        .headline-script--maroon {
+            color: var(--maroon);
+        }
+
+        .headline-primary {
+            font-family: var(--font-display);
+            font-size: clamp(1.75rem, 3.1vw, 2.5rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.13em;
+            color: var(--charcoal);
+            line-height: 1.2;
+        }
+
+        .ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.85rem;
+            margin: 1rem auto 1.5rem;
+            color: var(--gold);
+            font-size: 1.1rem;
+            line-height: 1;
+        }
+
+        .ornament::before,
+        .ornament::after {
+            content: '';
+            display: block;
+            width: 58px;
+            height: 1px;
+            background-color: currentColor;
+            opacity: 0.6;
+        }
+
+        .ornament--light {
+            color: rgba(253, 251, 247, 0.9);
+        }
+
+        .ornament--light .ornament-star {
+            color: var(--gold);
+        }
+
+        .ornament--maroon {
+            color: var(--maroon);
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            padding: 0.85rem 2rem;
+            background-color: var(--maroon);
+            color: var(--text-light);
+            text-decoration: none;
+            font-family: var(--font-display);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            border-radius: 3px;
+            border: 1px solid var(--maroon);
+            cursor: pointer;
+            transition: all 0.28s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--maroon-dark);
+            border-color: var(--maroon-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline-light {
+            background-color: rgba(20, 20, 20, 0.32);
+            color: var(--text-light);
+            border-color: rgba(253, 251, 247, 0.78);
+            backdrop-filter: blur(4px);
+        }
+
+        .btn-outline-light:hover {
+            background-color: var(--text-light);
+            color: var(--charcoal);
+            border-color: var(--text-light);
+        }
+
+        /* --- TOP BAR & STICKY NAVIGATION --- */
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2rem;
+            background-color: var(--maroon);
+            color: var(--text-light);
+            z-index: 1002;
+            padding: 0 5%;
+            font-size: 0.76rem;
+            letter-spacing: 0.04em;
+            display: flex;
+            align-items: center;
+        }
+
+        .top-bar-inner {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .top-bar-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-weight: 600;
+        }
+
+        .top-bar-brand svg {
+            width: 0.88rem;
+            height: 0.88rem;
+            flex-shrink: 0;
+        }
+
+        .top-bar-contact {
+            display: inline-flex;
+            align-items: center;
+            gap: 1.15rem;
+        }
+
+        .top-bar-contact a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .top-bar-contact a:hover {
+            text-decoration: underline;
+        }
+
+        nav {
+            position: fixed;
+            top: var(--top-bar-height, 2rem);
+            left: 0;
+            width: 100%;
+            padding: 1.15rem 5%;
+            z-index: 1001;
+            transition: background 0.35s ease, padding 0.35s ease, box-shadow 0.35s ease;
+            background: linear-gradient(to bottom, rgba(15, 15, 15, 0.78) 0%, rgba(15, 15, 15, 0.38) 65%, rgba(15, 15, 15, 0) 100%);
+        }
+
+        nav.scrolled {
+            background: rgba(18, 18, 18, 0.94);
+            backdrop-filter: blur(10px);
+            padding: 0.85rem 5%;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-light);
+            text-decoration: none;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.65rem;
+        }
+
+        .nav-links a {
+            font-family: var(--font-display);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--text-light);
+            transition: color 0.25s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 2px;
+            background-color: var(--gold);
+            transition: width 0.25s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* --- PAGE HERO --- */
+        .page-hero {
+            position: relative;
+            min-height: 76vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-color: var(--charcoal);
+            color: var(--text-light);
+            overflow: hidden;
+            padding: 8.75rem 5% 6.25rem;
+        }
+
+        .page-hero-media {
+            position: absolute;
+            inset: -10% 0;
+            z-index: 0;
+            will-change: transform;
+        }
+
+        .page-hero-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            filter: sepia(0.18) contrast(1.06) brightness(0.75);
+        }
+
+        .page-hero-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background:
+                radial-gradient(circle at center, rgba(18, 14, 12, 0.45) 0%, rgba(16, 12, 10, 0.74) 100%),
+                linear-gradient(to bottom, rgba(15, 15, 15, 0.54) 0%, rgba(15, 15, 15, 0.3) 50%, rgba(15, 15, 15, 0.68) 100%);
+        }
+
+        .page-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 820px;
+            margin: 0 auto;
+            animation: fadeUp 0.85s ease-out both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-hero .headline-script {
+            font-size: clamp(3rem, 6vw, 4.7rem);
+            color: var(--gold);
+            text-shadow: 0 3px 16px rgba(0, 0, 0, 0.5);
+            margin-bottom: -0.4rem;
+        }
+
+        .page-hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.25rem, 5vw, 3.85rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--text-light);
+            line-height: 1.14;
+            text-shadow: 0 4px 26px rgba(0, 0, 0, 0.55);
+            margin-bottom: 0.4rem;
+        }
+
+        .page-hero-subtitle {
+            font-family: var(--font-heading);
+            font-style: italic;
+            font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+            color: rgba(253, 251, 247, 0.96);
+            margin-bottom: 0.25rem;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+        }
+
+        .page-hero-gf {
+            font-family: var(--font-display);
+            font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            margin-bottom: 1.1rem;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+        }
+
+        .page-hero-lead {
+            font-size: clamp(1rem, 1.5vw, 1.12rem);
+            color: rgba(253, 251, 247, 0.93);
+            max-width: 720px;
+            margin: 0 auto 1.85rem;
+            line-height: 1.68;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-notch {
+            position: absolute;
+            bottom: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            width: 170px;
+            height: 54px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--charcoal);
+        }
+
+        .hero-notch svg.notch-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            fill: var(--bg-white);
+        }
+
+        .hero-notch-arrow {
+            position: relative;
+            z-index: 1;
+            width: 11px;
+            height: 11px;
+            border-right: 2px solid var(--maroon);
+            border-bottom: 2px solid var(--maroon);
+            transform: rotate(45deg);
+            margin-bottom: 15px;
+            transition: transform 0.25s ease;
+        }
+
+        .hero-notch:hover .hero-notch-arrow {
+            transform: rotate(45deg) translate(3px, 3px);
+        }
+
+        /* --- CONTENT BANDS & CONTAINERS --- */
+        .content-band {
+            width: 100%;
+            background-color: var(--bg-white);
+            padding: 5.25rem 5%;
+        }
+
+        .content-band--cream {
+            background-color: var(--bg-light);
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        /* --- SHOWCASE CATEGORIES (CAKES, DESSERT PLATTERS, SAVOURY PLATTERS) --- */
+        .category-intro {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 2.75rem;
+        }
+
+        .category-cta-note {
+            font-family: var(--font-heading);
+            font-style: italic;
+            font-weight: 600;
+            color: var(--maroon);
+            font-size: 1.08rem;
+            margin-bottom: 0;
+        }
+
+        .showcase-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.75rem;
+        }
+
+        .photo-frame {
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 14px 34px rgba(25, 18, 14, 0.11);
+            border: 1px solid var(--border-color);
+            background-color: #EAE3D7;
+            height: 320px;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.55s ease;
+        }
+
+        .photo-frame:hover img {
+            transform: scale(1.03);
+        }
+
+        /* --- FULL-WIDTH PARALLAX PHOTO DIVIDER --- */
+        .photo-divider {
+            position: relative;
+            width: 100%;
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            background-color: var(--charcoal);
+            color: var(--text-light);
+            padding: 4rem 5%;
+        }
+
+        .photo-divider-media {
+            position: absolute;
+            inset: -14% 0;
+            z-index: 0;
+            will-change: transform;
+        }
+
+        .photo-divider-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            filter: sepia(0.14) contrast(1.06) brightness(0.84);
+        }
+
+        .photo-divider-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background:
+                radial-gradient(circle at center, rgba(20, 15, 12, 0.36) 0%, rgba(16, 12, 10, 0.68) 100%),
+                linear-gradient(to bottom, rgba(16, 12, 10, 0.38) 0%, rgba(16, 12, 10, 0.24) 50%, rgba(16, 12, 10, 0.48) 100%);
+        }
+
+        .photo-divider-content {
+            position: relative;
+            z-index: 2;
+            max-width: 760px;
+            padding: 0 1rem;
+        }
+
+        .photo-divider .headline-script {
+            font-size: clamp(2.8rem, 5.5vw, 4.4rem);
+            color: var(--gold);
+            text-shadow: 0 3px 16px rgba(0, 0, 0, 0.55);
+            margin-bottom: -0.4rem;
+        }
+
+        .photo-divider h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.9rem, 4vw, 3.1rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--text-light);
+            text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
+            margin: 0;
+        }
+
+        .photo-divider-caption {
+            position: absolute;
+            right: 1.5rem;
+            bottom: 1.1rem;
+            z-index: 2;
+            font-family: var(--font-display);
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(253, 251, 247, 0.82);
+            background: rgba(15, 12, 10, 0.52);
+            backdrop-filter: blur(6px);
+            padding: 0.38rem 0.8rem;
+            border-radius: 999px;
+            border: 1px solid rgba(253, 251, 247, 0.18);
+        }
+
+        /* --- HOW TO PLACE A SPECIAL ORDER --- */
+        .order-intro {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 3rem;
+        }
+
+        .order-methods-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.75rem;
+        }
+
+        .order-method-card {
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--maroon);
+            border-radius: 6px;
+            padding: 2.25rem 1.75rem;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(25, 18, 14, 0.05);
+        }
+
+        .order-method-icon {
+            width: 46px;
+            height: 46px;
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            background-color: rgba(142, 31, 42, 0.1);
+            color: var(--maroon);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .order-method-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .order-method-card h3 {
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--charcoal);
+            margin-bottom: 0.65rem;
+        }
+
+        .order-method-card p {
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+            color: var(--text-dark);
+        }
+
+        .order-method-card a {
+            color: var(--maroon);
+            font-weight: 600;
+            text-decoration: none;
+            word-break: break-word;
+        }
+
+        .order-method-card a:hover {
+            text-decoration: underline;
+        }
+
+        .order-method-muted {
+            color: var(--text-muted) !important;
+            font-style: italic;
+        }
+
+        /* --- SPECIAL ORDER POLICIES --- */
+        .policies-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.75rem;
+            margin-top: 2.5rem;
+        }
+
+        .policy-card {
+            background-color: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 2.15rem 2rem;
+            box-shadow: 0 8px 24px rgba(25, 18, 14, 0.04);
+        }
+
+        .policy-card--full {
+            grid-column: 1 / -1;
+        }
+
+        .policy-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.45rem;
+            color: var(--maroon);
+            margin-bottom: 0.85rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .policy-card p {
+            font-size: 0.98rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .policy-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .policy-schedule {
+            list-style: none;
+            margin: 1rem 0 1.15rem;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            overflow: hidden;
+            background-color: var(--bg-light);
+        }
+
+        .policy-schedule li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.72rem 1.1rem;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.96rem;
+        }
+
+        .policy-schedule li:last-child {
+            border-bottom: none;
+        }
+
+        .policy-schedule-item {
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .policy-schedule-time {
+            font-family: var(--font-display);
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--maroon);
+            text-align: right;
+        }
+
+        .policy-subgrid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.75rem;
+        }
+
+        .policy-legal-note {
+            font-size: 0.9rem !important;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* --- CLOSING SIGN-OFF BAND --- */
+        .celebration-closing {
+            text-align: center;
+            padding: 4.5rem 5% 5rem;
+            background-color: var(--bg-white);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .celebration-closing-inner {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .celebration-lead {
+            font-family: var(--font-heading);
+            font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+            font-weight: 700;
+            color: var(--maroon);
+            line-height: 1.3;
+            margin-bottom: 0.45rem;
+        }
+
+        .celebration-sub {
+            font-family: var(--font-heading);
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .celebration-brand {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--charcoal);
+            margin-bottom: 0.25rem;
+        }
+
+        .celebration-tagline {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 1.75rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            position: relative;
+            background-color: var(--charcoal);
+            color: var(--text-light);
+            padding: 4.5rem 5% 0;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: -13px;
+            left: 0;
+            width: 100%;
+            height: 14px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 14' width='19' height='14'%3E%3Cpath fill='%23141414' d='M19,14c-4,0-6.5-5.9-9.5-5.9S4,14,0,14V7h19V14z'/%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+        }
+
+        .footer-grid {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            padding-bottom: 3.5rem;
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.15rem;
+        }
+
+        .footer-col p {
+            color: rgba(253, 251, 247, 0.82);
+            font-size: 0.95rem;
+            margin-bottom: 0.55rem;
+        }
+
+        .footer-col a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-col a:hover {
+            color: var(--gold);
+        }
+
+        .social-list {
+            margin-top: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .social-list p {
+            margin-bottom: 0;
+        }
+
+        .social-list a {
+            color: var(--gold-light);
+            font-weight: 500;
+        }
+
+        .social-list a:hover {
+            color: var(--text-light);
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            position: relative;
+            background-color: var(--charcoal-soft);
+            padding: 1.65rem 5%;
+            text-align: center;
+            font-size: 0.84rem;
+            color: rgba(253, 251, 247, 0.68);
+        }
+
+        .back-to-top {
+            position: absolute;
+            top: -26px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background-color: var(--charcoal-soft);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .back-to-top::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-left: 2px solid currentColor;
+            border-top: 2px solid currentColor;
+            transform: rotate(45deg);
+            margin-bottom: 2px;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--maroon);
+            color: var(--text-light);
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 959px) {
+            .top-bar {
+                height: auto;
+                padding: 0.35rem 1rem;
+            }
+
+            .top-bar-inner {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 0.35rem 1rem;
+            }
+
+            nav {
+                top: var(--top-bar-height, 2.15rem);
+                background: linear-gradient(to bottom, rgba(15, 15, 15, 0.82) 0%, rgba(15, 15, 15, 0.46) 72%, rgba(15, 15, 15, 0) 100%);
+                padding: 0.75rem 4% 1.35rem;
+            }
+
+            nav.scrolled {
+                background: rgba(18, 18, 18, 0.94);
+                padding: 0.7rem 4%;
+            }
+
+            .nav-inner {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .nav-links {
+                gap: 0.55rem 1.1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .page-hero {
+                padding-top: calc(var(--header-total-height, 11.5rem) + 2rem);
+                padding-bottom: 5.5rem;
+            }
+
+            .showcase-gallery,
+            .order-methods-grid,
+            .policies-grid,
+            .policy-subgrid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar {
+                height: 1.9rem;
+                padding: 0 0.75rem;
+                font-size: 0.71rem;
+            }
+
+            .top-bar-inner {
+                justify-content: center;
+                flex-wrap: nowrap;
+            }
+
+            .top-bar-brand {
+                white-space: nowrap;
+            }
+
+            .top-bar-hide-mobile,
+            .top-bar-contact {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                top: var(--top-bar-height, 1.9rem);
+            }
+
+            .page-hero {
+                padding-top: calc(var(--header-total-height, 9.5rem) + 1.5rem);
+            }
+
+            .logo {
+                font-size: 1.45rem;
+            }
+
+            .nav-links a {
+                font-size: 0.72rem;
+                letter-spacing: 0.1em;
+            }
+
+            .content-band {
+                padding: 4rem 1.25rem;
+            }
+
+            .policy-card {
+                padding: 1.65rem 1.25rem;
+            }
+
+            .policy-schedule li {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.2rem;
+            }
+
+            .policy-schedule-time {
+                text-align: left;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                max-width: 290px;
+                margin: 0 auto;
+            }
+
+            .hero-actions .btn {
+                width: 100%;
+            }
+
+            .photo-divider {
+                min-height: 38vh;
+            }
+
+            .photo-divider-caption {
+                right: 50%;
+                transform: translateX(50%);
+                white-space: nowrap;
+                font-size: 0.62rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            .photo-divider-media,
+            .page-hero-media {
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="top-bar" role="note" aria-label="Contact and brand message">
+        <div class="top-bar-inner">
+            <div class="top-bar-brand">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path fill="currentColor" d="M12 2l1.4 4.7L18 5.2l-2.5 3.9L20 11l-4.8.8L16.4 17 12 14.3 7.6 17l1.2-5.2L4 11l4.5-1.9L6 5.2l4.6 1.5L12 2z"/>
+                </svg>
+                <span><span class="top-bar-hide-mobile">100% Gluten-Free &bull; </span>Proudly Canadian Owned &amp; Operated</span>
+            </div>
+            <div class="top-bar-contact">
+                <span>237–239 King St W, Prescott, ON</span>
+                <a href="mailto:thetrainstopstation@gmail.com">thetrainstopstation@gmail.com</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- STICKY NAVIGATION -->
+    <nav id="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="logo">The Train Stop</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#menu">Our Menu</a>
+                <a href="special-orders.html" class="active" aria-current="page">Special Orders</a>
+                <a href="index.html#atmosphere">Atmosphere</a>
+                <a href="index.html#story">Our Story</a>
+                <a href="index.html#visit">Visit Us</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SPECIAL ORDERS HERO -->
+    <header id="top" class="page-hero">
+        <div class="page-hero-media" data-parallax>
+            <img src="assets/prescott-station-platform.jpg" alt="Historic Prescott Train Station platform">
+        </div>
+        <div class="page-hero-overlay"></div>
+
+        <div class="page-hero-content">
+            <span class="headline-script">Celebrate</span>
+            <h1>Special Orders</h1>
+            <p class="page-hero-subtitle">Making Every Occasion a Little More Special</p>
+
+            <div class="ornament ornament--light" aria-hidden="true">
+                <span class="ornament-star">&#10043;</span>
+            </div>
+
+            <div class="page-hero-gf">100% Gluten-Free. No Compromise on Flavour.</div>
+
+            <p class="page-hero-lead">Whether you're celebrating a birthday, hosting a family gathering, planning an office luncheon or simply getting together with friends, let The Train Stop take care of the food. Enjoy your special occasion knowing that everything is 100% gluten-free.</p>
+
+            <div class="hero-actions">
+                <a href="#cakes" class="btn">Explore Selections</a>
+                <a href="#how-to-order" class="btn btn-outline-light">How to Order</a>
+            </div>
+        </div>
+
+        <a href="#cakes" class="hero-notch" aria-label="Scroll to Special Occasion Cakes">
+            <svg class="notch-bg" viewBox="0 0 160.7 61.5" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M80.3,61.5c0,0,22.1-2.7,43.1-5.4s41-5.4,36.6-5.4c-21.7,0-34.1-12.7-44.9-25.4S95.3,0,80.3,0c-15,0-24.1,12.7-34.9,25.4S22.3,50.8,0.6,50.8c-4.3,0-6.5,0,3.5,1.3S36.2,56.1,80.3,61.5z" transform="translate(160.7, 61.5) rotate(180)"/>
+            </svg>
+            <span class="hero-notch-arrow"></span>
+        </a>
+    </header>
+
+    <!-- 1. SPECIAL OCCASION CAKES -->
+    <section id="cakes" class="content-band">
+        <div class="container">
+            <div class="category-intro">
+                <div class="section-heading">
+                    <span class="headline-script headline-script--maroon">Sweet Celebrations</span>
+                    <h2 class="headline-primary">Special Occasion Cakes</h2>
+                    <div class="ornament ornament--maroon" aria-hidden="true">&#10043;</div>
+                </div>
+                <p>From birthdays and anniversaries to graduations and other special celebrations, we offer a selection of gluten-free cakes to make your occasion a little sweeter.</p>
+                <p class="category-cta-note">Contact us to discuss available flavours, sizes and selections.</p>
+            </div>
+
+            <div class="showcase-gallery">
+                <div class="photo-frame">
+                    <img src="assets/special-cake-1.jpg" alt="Gluten-free berry celebration cake" loading="lazy">
+                </div>
+                <div class="photo-frame">
+                    <img src="assets/special-cake-2.jpg" alt="Gluten-free chocolate fudge drip cake" loading="lazy">
+                </div>
+                <div class="photo-frame">
+                    <img src="assets/special-cake-3.jpg" alt="Gluten-free layered birthday cake" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. DESSERT PLATTERS -->
+    <section id="dessert-platters" class="content-band content-band--cream">
+        <div class="container">
+            <div class="category-intro">
+                <div class="section-heading">
+                    <span class="headline-script headline-script--maroon">Made to Share</span>
+                    <h2 class="headline-primary">Dessert Platters</h2>
+                    <div class="ornament ornament--maroon" aria-hidden="true">&#10043;</div>
+                </div>
+                <p>A tempting assortment of sweet treats and timeless favourites, perfect for sharing with family, friends or colleagues.</p>
+                <p>Our dessert platters are a wonderful addition to family gatherings, office celebrations, holiday parties and other special occasions.</p>
+            </div>
+
+            <div class="showcase-gallery">
+                <div class="photo-frame">
+                    <img src="assets/special-dessert-1.jpg" alt="Assorted gluten-free petit fours and mini pastries platter" loading="lazy">
+                </div>
+                <div class="photo-frame">
+                    <img src="assets/special-dessert-2.jpg" alt="Gluten-free fruit tarts, brownies, and lemon squares platter" loading="lazy">
+                </div>
+                <div class="photo-frame">
+                    <img src="assets/special-dessert-3.jpg" alt="Assorted gluten-free gourmet dessert tray" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SAVOURY PLATTERS -->
+    <section id="savoury-platters" class="content-band">
+        <div class="container">
+            <div class="category-intro">
+                <div class="section-heading">
+                    <span class="headline-script headline-script--maroon">Gather Together</span>
+                    <h2 class="headline-primary">Savoury Platters</h2>
+                    <div class="ornament ornament--maroon" aria-hidden="true">&#10043;</div>
+                </div>
+                <p>Hosting a meeting, family gathering or special event? Let us help you put together a selection of savoury favourites for your guests.</p>
+                <p class="category-cta-note">Contact us to discuss available selections, platter sizes and the number of guests you are expecting.</p>
+            </div>
+
+            <div class="showcase-gallery">
+                <div class="photo-frame">
+                    <img src="assets/special-savoury-1.jpg" alt="Gluten-free artisan sandwich platter" loading="lazy">
+                </div>
+                <div class="photo-frame">
+                    <img src="assets/special-savoury-2.jpg" alt="Charcuterie, artisan cheeses, and fresh fruit platter" loading="lazy">
+                </div>
+                <div class="photo-frame">
+                    <img src="assets/special-savoury-3.jpg" alt="Fresh crudité vegetable and house dips grazing platter" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARALLAX HERITAGE DIVIDER -->
+    <div class="photo-divider" role="img" aria-label="Historic Grand Trunk No. 223 steam locomotive">
+        <div class="photo-divider-media" data-parallax>
+            <img src="assets/grand-trunk-locomotive.jpg" alt="Historic Grand Trunk No. 223 steam locomotive">
+        </div>
+        <div class="photo-divider-overlay"></div>
+        <div class="photo-divider-content">
+            <span class="headline-script">Plan Ahead</span>
+            <h2>Ordering &amp; Policies</h2>
+            <div class="ornament ornament--light" aria-hidden="true">
+                <span class="ornament-star">&#10043;</span>
+            </div>
+        </div>
+        <span class="photo-divider-caption">Grand Trunk Locomotive No. 223 &bull; Heritage Archive</span>
+    </div>
+
+    <!-- HOW TO PLACE A SPECIAL ORDER -->
+    <section id="how-to-order" class="content-band">
+        <div class="container">
+            <div class="order-intro">
+                <div class="section-heading">
+                    <span class="headline-script headline-script--maroon">Get in Touch</span>
+                    <h2 class="headline-primary">How to Place a Special Order</h2>
+                    <div class="ornament ornament--maroon" aria-hidden="true">&#10043;</div>
+                </div>
+                <p>We'd be happy to help you select the perfect cake, dessert platter or savoury platter for your gathering.</p>
+                <p>Contact us to discuss available selections, pricing and pickup arrangements.</p>
+            </div>
+
+            <div class="order-methods-grid">
+                <div class="order-method-card">
+                    <div class="order-method-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                    </div>
+                    <h3>By Telephone</h3>
+                    <p class="order-method-muted">Coming soon</p>
+                </div>
+
+                <div class="order-method-card">
+                    <div class="order-method-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                    </div>
+                    <h3>By Email</h3>
+                    <p><a href="mailto:thetrainstopstation@gmail.com">thetrainstopstation@gmail.com</a></p>
+                </div>
+
+                <div class="order-method-card">
+                    <div class="order-method-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                    <h3>In Person</h3>
+                    <p><strong>The Train Stop</strong></p>
+                    <p><a href="https://www.google.com/maps/search/?api=1&query=237-239+King+Street+West,+Prescott,+Ontario+K0E+1T0" target="_blank" rel="noopener noreferrer">237–239 King Street West<br>Prescott, Ontario K0E 1T0</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPECIAL ORDER POLICIES -->
+    <section id="policies" class="content-band content-band--cream">
+        <div class="container">
+            <div class="section-heading">
+                <span class="headline-script headline-script--maroon">Helpful Details</span>
+                <h2 class="headline-primary">Special Order Policies</h2>
+                <div class="ornament ornament--maroon" aria-hidden="true">&#10043;</div>
+            </div>
+
+            <div class="policies-grid">
+                <!-- Advance Notice -->
+                <div class="policy-card">
+                    <h3>Advance Notice</h3>
+                    <p>To allow sufficient time to prepare your special order, we require the following minimum advance notice:</p>
+                    <ul class="policy-schedule">
+                        <li>
+                            <span class="policy-schedule-item">Special occasion cakes</span>
+                            <span class="policy-schedule-time">7 days</span>
+                        </li>
+                        <li>
+                            <span class="policy-schedule-item">Dessert platters</span>
+                            <span class="policy-schedule-time">72 hours</span>
+                        </li>
+                        <li>
+                            <span class="policy-schedule-item">Savoury platters</span>
+                            <span class="policy-schedule-time">72 hours</span>
+                        </li>
+                    </ul>
+                    <p>Larger or customized orders may require additional notice. All orders are subject to availability.</p>
+                </div>
+
+                <!-- Cancellation Policy -->
+                <div class="policy-card">
+                    <h3>Cancellation Policy</h3>
+                    <p>To qualify for a deposit refund, cancellations must be received within the following timeframes:</p>
+                    <ul class="policy-schedule">
+                        <li>
+                            <span class="policy-schedule-item">Special occasion cakes</span>
+                            <span class="policy-schedule-time">At least 7 days before pickup</span>
+                        </li>
+                        <li>
+                            <span class="policy-schedule-item">Dessert platters</span>
+                            <span class="policy-schedule-time">At least 48 hours before pickup</span>
+                        </li>
+                        <li>
+                            <span class="policy-schedule-item">Savoury platters</span>
+                            <span class="policy-schedule-time">At least 48 hours before pickup</span>
+                        </li>
+                    </ul>
+                    <p>Deposits are non-refundable for cancellations made after these deadlines or for orders that are not picked up, subject to applicable consumer protection legislation.</p>
+                    <p>Should The Train Stop need to cancel your order, a full refund will be issued.</p>
+                </div>
+
+                <!-- Deposits, Changes, and Pickup -->
+                <div class="policy-card policy-card--full">
+                    <div class="policy-subgrid">
+                        <div>
+                            <h3>Deposits and Payments</h3>
+                            <p>A 50% deposit is required to confirm all special orders. The remaining balance is due at the time of pickup.</p>
+                            <p>Orders are not considered confirmed until the deposit has been received.</p>
+                        </div>
+
+                        <div>
+                            <h3>Changes to Confirmed Orders</h3>
+                            <p>Changes to confirmed orders are subject to availability and may result in additional charges.</p>
+                        </div>
+
+                        <div>
+                            <h3>Pickup</h3>
+                            <p>All special orders must be picked up at The Train Stop on the agreed-upon date and time.</p>
+                            <p class="policy-legal-note">Nothing in this policy limits any rights or remedies available to customers under applicable Ontario consumer protection legislation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WARM CLOSING SIGN-OFF -->
+    <section class="celebration-closing">
+        <div class="celebration-closing-inner">
+            <p class="celebration-lead">We look forward to being part of your next celebration!</p>
+            <p class="celebration-sub">A place where everyone can eat together.</p>
+            <div class="ornament ornament--maroon" aria-hidden="true">&#10043;</div>
+            <div class="celebration-brand">The Train Stop</div>
+            <p class="celebration-tagline">Your destination for great food and timeless memories.</p>
+            <a href="mailto:thetrainstopstation@gmail.com?subject=Special%20Order%20Inquiry%20-%20The%20Train%20Stop" class="btn">Email Us About Your Event</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>The Train Stop</h4>
+                <p>Your destination for great food and timeless memories.</p>
+                <p>100% gluten-free. Savoury favourites, sweet treats, specialty coffee and a touch of nostalgia.</p>
+                <p>We look forward to welcoming you!</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p>237–239 King Street West</p>
+                <p>Prescott, ON K0E 1T0</p>
+                <p>Phone: (Coming soon)</p>
+                <p>Email: <a href="mailto:thetrainstopstation@gmail.com">thetrainstopstation@gmail.com</a></p>
+                <div class="social-list">
+                    <p>Facebook: <a href="https://www.facebook.com/TheTrainStopCafeDeliPrescott/" target="_blank" rel="noopener noreferrer">The Train Stop Cafe &amp; Deli Prescott</a></p>
+                    <p>Instagram: <a href="https://www.instagram.com/thetrainstopstation/" target="_blank" rel="noopener noreferrer">@thetrainstopstation</a></p>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Hours of Operation</h4>
+                <p><strong>Monday – Sunday</strong></p>
+                <p>10:00 AM – 6:00 PM</p>
+                <p style="margin-top: 0.85rem;">Whether you're local or just passing through, there's a seat at our table for you.</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <a href="#top" class="back-to-top" aria-label="Back to top">Top</a>
+            <span>&copy; The Train Stop &bull; 237–239 King Street West, Prescott, ON &bull; Proudly Canadian Owned &amp; Operated</span>
+        </div>
+    </footer>
+
+    <!-- Smooth Sticky Header & Parallax -->
+    <script>
+        (function () {
+            const topBar = document.querySelector('.top-bar');
+            const navbar = document.getElementById('navbar');
+            const parallaxLayers = Array.from(document.querySelectorAll('[data-parallax]'));
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            function syncHeaderHeights() {
+                const topBarHeight = topBar ? topBar.getBoundingClientRect().height : 0;
+                const navHeight = navbar ? navbar.getBoundingClientRect().height : 0;
+                document.documentElement.style.setProperty('--top-bar-height', topBarHeight.toFixed(1) + 'px');
+                document.documentElement.style.setProperty('--header-total-height', (topBarHeight + navHeight).toFixed(1) + 'px');
+            }
+
+            function updateNavbar() {
+                if (window.scrollY > 60) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            }
+
+            function updateParallax() {
+                if (reduceMotion) return;
+                const vh = window.innerHeight;
+                for (let i = 0; i < parallaxLayers.length; i++) {
+                    const layer = parallaxLayers[i];
+                    const parent = layer.parentElement;
+                    const rect = parent.getBoundingClientRect();
+                    if (rect.bottom < -100 || rect.top > vh + 100) continue;
+                    const progress = (rect.top + rect.height / 2 - vh / 2) / vh;
+                    const offset = Math.max(-45, Math.min(45, progress * -65));
+                    layer.style.transform = 'translate3d(0, ' + offset.toFixed(1) + 'px, 0)';
+                }
+            }
+
+            let ticking = false;
+            window.addEventListener('scroll', function () {
+                if (!ticking) {
+                    window.requestAnimationFrame(function () {
+                        updateNavbar();
+                        updateParallax();
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            }, { passive: true });
+
+            window.addEventListener('resize', function () {
+                syncHeaderHeights();
+                updateParallax();
+            }, { passive: true });
+
+            syncHeaderHeights();
+            updateNavbar();
+            updateParallax();
+        })();
+    </script>
+</body>
+</html>

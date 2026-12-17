@@ -301,7 +301,7 @@
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 2.1rem;
+            gap: 1.65rem;
         }
 
         .nav-links a {
@@ -436,25 +436,37 @@
 
         .hero-gf-sub {
             font-family: var(--font-heading);
-            font-size: clamp(1.05rem, 1.7vw, 1.25rem);
-            font-weight: 600;
+            font-size: clamp(1.24rem, 2.1vw, 1.52rem);
+            font-weight: 700;
             color: var(--text-light);
-            margin-bottom: 0.75rem;
+            line-height: 1.3;
+            margin-bottom: 0.3rem;
             text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
         }
 
         .hero-tagline {
-            font-size: clamp(0.98rem, 1.55vw, 1.12rem);
+            font-family: var(--font-heading);
             color: rgba(253, 251, 247, 0.94);
-            line-height: 1.55;
-            margin: 0 auto 0.9rem;
+            line-height: 1.45;
+            margin: 0 auto 1rem;
             text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
         }
 
-        .hero-tagline strong {
+        .hero-tagline-mid {
             display: block;
+            font-family: var(--font-heading);
+            font-size: clamp(1.06rem, 1.7vw, 1.25rem);
             font-weight: 600;
             color: var(--text-light);
+            margin-bottom: 0.2rem;
+        }
+
+        .hero-tagline-small {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: clamp(0.94rem, 1.42vw, 1.06rem);
+            font-weight: 400;
+            color: rgba(253, 251, 247, 0.92);
         }
 
         .hero-location {
@@ -854,9 +866,11 @@
         }
 
         .visit-highlight {
+            font-family: var(--font-display);
             font-weight: 600;
             color: var(--charcoal);
-            font-size: 1.08rem;
+            font-size: 1.02rem;
+            letter-spacing: 0.03em;
         }
 
         .visit-map {
@@ -1175,6 +1189,7 @@
             <div class="nav-links">
                 <a href="#home">Home</a>
                 <a href="#menu">Our Menu</a>
+                <a href="special-orders.html">Special Orders</a>
                 <a href="#atmosphere">Atmosphere</a>
                 <a href="#story">Our Story</a>
                 <a href="#visit">Visit Us</a>
@@ -1208,8 +1223,8 @@
             <div class="hero-gf-sub">No Compromise on Flavour.</div>
 
             <p class="hero-tagline">
-                <strong>A Gluten-Free Destination Worth Travelling For!</strong>
-                A place where everyone can eat together.
+                <span class="hero-tagline-mid">A Gluten-Free Destination Worth Travelling For!</span>
+                <span class="hero-tagline-small">A place where everyone can eat together.</span>
             </p>
 
             <div class="hero-location">Historic Downtown Prescott, Ontario</div>
@@ -1296,7 +1311,7 @@
 
             <div class="menu-grid">
                 <div class="menu-card">
-                    <h3>Fresh Baked Goods &amp; Sweet Treats</h3>
+                    <h3>Freshly Baked Goods &amp; Gourmet Desserts</h3>
                     <p>A tempting selection of gluten-free pastries, gourmet desserts and timeless favourites.</p>
                 </div>
                 <div class="menu-card">
